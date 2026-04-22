@@ -511,14 +511,18 @@ function getAppRpcRequestHandlers() {
   };
 }
 
-function getLoopndrollRpcRequestHandlers() {
+function getLoopndrollConfigRpcHandlers() {
   return {
     ensureLoopndrollSetup,
     getLoopndrollState: getLoopndrollSnapshot,
     saveDefaultPrompt({ defaultPrompt }: { defaultPrompt: string }) {
       return saveDefaultPrompt(defaultPrompt);
     },
-    createNotification({ notification }: { notification: Parameters<typeof createLoopNotification>[0] }) {
+    createNotification({
+      notification,
+    }: {
+      notification: Parameters<typeof createLoopNotification>[0];
+    }) {
       return createLoopNotification(notification);
     },
     createCompletionCheck({
@@ -531,6 +535,11 @@ function getLoopndrollRpcRequestHandlers() {
     getTelegramChats({ botToken, waitForUpdates }: { botToken: string; waitForUpdates?: boolean }) {
       return fetchTelegramChats(botToken, waitForUpdates);
     },
+  };
+}
+
+function getLoopndrollSettingsRpcHandlers() {
+  return {
     updateNotification({
       notification,
     }: {
@@ -545,7 +554,13 @@ function getLoopndrollRpcRequestHandlers() {
     }) {
       return updateCompletionCheck(completionCheck);
     },
-    setSessionNotifications({ sessionId, notificationIds }: { sessionId: string; notificationIds: string[] }) {
+    setSessionNotifications({
+      sessionId,
+      notificationIds,
+    }: {
+      sessionId: string;
+      notificationIds: string[];
+    }) {
       return persistSessionNotifications(sessionId, notificationIds);
     },
     deleteNotification({ notificationId }: { notificationId: string }) {
@@ -572,7 +587,18 @@ function getLoopndrollRpcRequestHandlers() {
     }) {
       return setGlobalCompletionCheckConfig(completionCheckId, waitForReplyAfterCompletion);
     },
-    setSessionPreset({ sessionId, preset }: { sessionId: string; preset: Parameters<typeof setSessionPreset>[1] }) {
+  };
+}
+
+function getLoopndrollSessionRpcHandlers() {
+  return {
+    setSessionPreset({
+      sessionId,
+      preset,
+    }: {
+      sessionId: string;
+      preset: Parameters<typeof setSessionPreset>[1];
+    }) {
       return setSessionPreset(sessionId, preset);
     },
     setSessionCompletionCheckConfig({
@@ -596,6 +622,14 @@ function getLoopndrollRpcRequestHandlers() {
     deleteSession({ sessionId }: { sessionId: string }) {
       return deleteSession(sessionId);
     },
+  };
+}
+
+function getLoopndrollRpcRequestHandlers() {
+  return {
+    ...getLoopndrollConfigRpcHandlers(),
+    ...getLoopndrollSettingsRpcHandlers(),
+    ...getLoopndrollSessionRpcHandlers(),
     registerHooks,
     clearHooks,
     revealHooksFile,
