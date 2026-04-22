@@ -12,11 +12,7 @@ import type {
   LoopSession,
   LoopSessionPresetSource,
 } from "../shared/app-rpc";
-import {
-  LOOP_PRESET_VALUES,
-  LOOP_SCOPE_VALUES,
-  LOOP_SESSION_SOURCE_VALUES,
-} from "./constants";
+import { LOOP_PRESET_VALUES, LOOP_SCOPE_VALUES, LOOP_SESSION_SOURCE_VALUES } from "./constants";
 import { getLoopndrollDatabase } from "./db/client";
 import {
   completionChecks,
@@ -85,7 +81,12 @@ export const AWAIT_REPLY_POLL_INTERVAL_MS = 500;
 export const TELEGRAM_MAX_MESSAGE_LENGTH = 4096;
 export const TELEGRAM_NOTIFICATION_FOOTER =
   "Reply to this message in Telegram to continue this Codex chat.";
-export const TELEGRAM_ALLOWED_UPDATES = ["message", "channel_post", "my_chat_member", "chat_member"];
+export const TELEGRAM_ALLOWED_UPDATES = [
+  "message",
+  "channel_post",
+  "my_chat_member",
+  "chat_member",
+];
 
 export function getLoopndrollPaths(): LoopndrollPaths {
   const appDirectoryPath = join(
@@ -460,7 +461,10 @@ export function notificationInsertFromValue(
   };
 }
 
-export function buildNewSession(sessionId: string, sessionRef: string): typeof sessions.$inferInsert {
+export function buildNewSession(
+  sessionId: string,
+  sessionRef: string,
+): typeof sessions.$inferInsert {
   const timestamp = nowIsoString();
 
   return {
